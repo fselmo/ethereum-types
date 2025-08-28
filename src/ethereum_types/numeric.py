@@ -6,6 +6,7 @@ from abc import abstractmethod
 from numbers import Integral
 from types import NotImplementedType
 from typing import (
+    Any,
     ClassVar,
     Final,
     Literal,
@@ -527,6 +528,18 @@ class Uint(Unsigned):
     """
 
     @classmethod
+    def __get_pydantic_core_schema__(
+        cls, source_type: Type[Any], handler: Any
+    ) -> Any:
+        """
+        Pydantic v2 schema that auto-converts int to Uint.
+        Only active when pydantic is installed.
+        """
+        from .pydantic import make_pydantic_schema_for_type
+
+        return make_pydantic_schema_for_type(cls)
+
+    @classmethod
     def from_be_bytes(cls: Type[Self], buffer: _BytesLike) -> Self:
         """
         Converts a sequence of bytes into an arbitrarily sized unsigned integer
@@ -706,6 +719,18 @@ class U256(FixedUnsigned):
     Largest value that can be represented by this integer type.
     """
 
+    @classmethod
+    def __get_pydantic_core_schema__(
+        cls, source_type: Type[Any], handler: Any
+    ) -> Any:
+        """
+        Pydantic v2 schema that auto-converts int to U256.
+        Only active when pydantic is installed.
+        """
+        from .pydantic import make_pydantic_schema_for_type
+
+        return make_pydantic_schema_for_type(cls)
+
 
 U256.MAX_VALUE = _max_value(U256, 256)
 
@@ -720,6 +745,18 @@ class U8(FixedUnsigned):
     """
     Largest value that can be represented by this integer type.
     """
+
+    @classmethod
+    def __get_pydantic_core_schema__(
+        cls, source_type: Type[Any], handler: Any
+    ) -> Any:
+        """
+        Pydantic v2 schema that auto-converts int to U8.
+        Only active when pydantic is installed.
+        """
+        from .pydantic import make_pydantic_schema_for_type
+
+        return make_pydantic_schema_for_type(cls)
 
 
 U8.MAX_VALUE = _max_value(U8, 8)
@@ -736,6 +773,18 @@ class U32(FixedUnsigned):
     Largest value that can be represented by this integer type.
     """
 
+    @classmethod
+    def __get_pydantic_core_schema__(
+        cls, source_type: Type[Any], handler: Any
+    ) -> Any:
+        """
+        Pydantic v2 schema that auto-converts int to U32.
+        Only active when pydantic is installed.
+        """
+        from .pydantic import make_pydantic_schema_for_type
+
+        return make_pydantic_schema_for_type(cls)
+
 
 U32.MAX_VALUE = _max_value(U32, 32)
 
@@ -750,6 +799,18 @@ class U64(FixedUnsigned):
     """
     Largest value that can be represented by this integer type.
     """
+
+    @classmethod
+    def __get_pydantic_core_schema__(
+        cls, source_type: Type[Any], handler: Any
+    ) -> Any:
+        """
+        Pydantic v2 schema that auto-converts int to U64.
+        Only active when pydantic is installed.
+        """
+        from .pydantic import make_pydantic_schema_for_type
+
+        return make_pydantic_schema_for_type(cls)
 
 
 U64.MAX_VALUE = _max_value(U64, 64)
