@@ -535,9 +535,9 @@ class Uint(Unsigned):
         Pydantic v2 schema that auto-converts int to Uint.
         Only active when pydantic is installed.
         """
-        from .pydantic import make_pydantic_schema_for_type
+        from .pydantic import make_pydantic_schema_for_numeric_type
 
-        return make_pydantic_schema_for_type(cls)
+        return make_pydantic_schema_for_numeric_type(cls)
 
     @classmethod
     def from_be_bytes(cls: Type[Self], buffer: _BytesLike) -> Self:
@@ -727,9 +727,9 @@ class U256(FixedUnsigned):
         Pydantic v2 schema that auto-converts int to U256.
         Only active when pydantic is installed.
         """
-        from .pydantic import make_pydantic_schema_for_type
+        from .pydantic import make_pydantic_schema_for_numeric_type
 
-        return make_pydantic_schema_for_type(cls)
+        return make_pydantic_schema_for_numeric_type(cls)
 
 
 U256.MAX_VALUE = _max_value(U256, 256)
@@ -754,9 +754,9 @@ class U8(FixedUnsigned):
         Pydantic v2 schema that auto-converts int to U8.
         Only active when pydantic is installed.
         """
-        from .pydantic import make_pydantic_schema_for_type
+        from .pydantic import make_pydantic_schema_for_numeric_type
 
-        return make_pydantic_schema_for_type(cls)
+        return make_pydantic_schema_for_numeric_type(cls)
 
 
 U8.MAX_VALUE = _max_value(U8, 8)
@@ -781,9 +781,9 @@ class U32(FixedUnsigned):
         Pydantic v2 schema that auto-converts int to U32.
         Only active when pydantic is installed.
         """
-        from .pydantic import make_pydantic_schema_for_type
+        from .pydantic import make_pydantic_schema_for_numeric_type
 
-        return make_pydantic_schema_for_type(cls)
+        return make_pydantic_schema_for_numeric_type(cls)
 
 
 U32.MAX_VALUE = _max_value(U32, 32)
@@ -808,9 +808,9 @@ class U64(FixedUnsigned):
         Pydantic v2 schema that auto-converts int to U64.
         Only active when pydantic is installed.
         """
-        from .pydantic import make_pydantic_schema_for_type
+        from .pydantic import make_pydantic_schema_for_numeric_type
 
-        return make_pydantic_schema_for_type(cls)
+        return make_pydantic_schema_for_numeric_type(cls)
 
 
 U64.MAX_VALUE = _max_value(U64, 64)

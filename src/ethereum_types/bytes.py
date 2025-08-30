@@ -31,6 +31,18 @@ class FixedBytes(bytes):
             )
         return result
 
+    @classmethod
+    def __get_pydantic_core_schema__(
+        cls, source_type: Type[Any], handler: Any
+    ) -> Any:
+        """
+        Pydantic v2 schema that auto-converts various types to FixedBytes.
+        Only active when pydantic is installed.
+        """
+        from .pydantic import make_pydantic_schema_for_bytes_type
+
+        return make_pydantic_schema_for_bytes_type(cls)
+
 
 class Bytes0(FixedBytes):
     """
